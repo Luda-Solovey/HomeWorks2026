@@ -1,3 +1,7 @@
 <Solution>
+  <Project Path="CarCollection/CarCollection.csproj" Id="f40ed476-0c45-40a8-ae02-fa31db70b18d" />
+  <Project Path="DictionaryGenerics/DictionaryGenerics_CopilotList.csproj" Id="dbc230b0-c241-4da6-a899-53d70e98044e" />
+  <Project Path="GenericsDictionaryArray/GenericsDictionaryArray.csproj" Id="bb2c06da-c0e7-495e-b8c6-b45d7acf67b1" />
+  <Project Path="GenericsFacrotyMethod/GenericsFacrotyMethod.csproj" Id="22216dbf-99e4-4f05-b667-76e9e59d04a3" />
   <Project Path="GenericsHomeWork/GenericsHomeWork.csproj" />
 </Solution>
