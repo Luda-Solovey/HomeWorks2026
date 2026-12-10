@@ -4,4 +4,5 @@
   <Project Path="GenericsDictionaryArray/GenericsDictionaryArray.csproj" Id="bb2c06da-c0e7-495e-b8c6-b45d7acf67b1" />
   <Project Path="GenericsFacrotyMethod/GenericsFacrotyMethod.csproj" Id="22216dbf-99e4-4f05-b667-76e9e59d04a3" />
   <Project Path="GenericsHomeWork/GenericsHomeWork.csproj" />
+  <Project Path="MagicBag/GenericsMagicBag.csproj" Id="d3c48fb0-c785-4d42-a678-30ec89e07024" />
 </Solution>
