@@ -18,10 +18,13 @@ namespace ExceptionsApp
             try
             {
                 decimal result = Calculator.Divide(dividend, divisor);
+                Console.BackgroundColor = ConsoleColor.Green;
                 Console.WriteLine($"Result: {result}");
             }
             catch (DivideByZeroException ex)
             {
+                Console.BackgroundColor = ConsoleColor.Red;
+
                 Console.WriteLine($"Error: {ex.Message}");
                 Console.WriteLine($"Method: {ex.TargetSite}");
                 Console.WriteLine($"Klass: {ex.TargetSite?.DeclaringType?.Name}");
@@ -33,6 +36,12 @@ namespace ExceptionsApp
                 {
                     Console.WriteLine($"  {item.Key}: {item.Value}");
                 }
+            }
+
+            finally
+            {
+                Console.ResetColor();
+                Console.WriteLine("Execution completed.");
             }
         }
     }
