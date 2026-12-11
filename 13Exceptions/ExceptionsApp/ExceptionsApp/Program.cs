@@ -27,8 +27,8 @@ namespace ExceptionsApp
 
                 Console.WriteLine($"Error: {ex.Message}");
                 Console.WriteLine($"Method: {ex.TargetSite}");
-                Console.WriteLine($"Klass: {ex.TargetSite?.DeclaringType?.Name}");
-                Console.WriteLine($"Klass: {ex.Data["Klass"]}"); //класс через Data
+                Console.WriteLine($"Class: {ex.TargetSite?.DeclaringType?.Name}");
+                Console.WriteLine($"Class: {ex.Data["Class"]}"); //класс через Data
                 Console.WriteLine($"Stack Trace: {ex.StackTrace}");
                 Console.WriteLine("Additional Information:");
 
