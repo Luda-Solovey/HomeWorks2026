@@ -25,7 +25,7 @@
             while(i < workers.Length)
             {
                 Console.WriteLine($"Enter name and initials of the {i +1} worker");
-                string name = Console.ReadLine();
+                string? name = Console.ReadLine();
                 if (name is null)
                 {
                     Console.WriteLine("Initials aren't entered");
@@ -33,7 +33,7 @@
                 }
 
                 Console.WriteLine($"Enter positions for {i + 1} worker:\r\n                Manager,\r\n                Developer,\r\n                Designer");
-                string enteredPosition = Console.ReadLine();
+                string? enteredPosition = Console.ReadLine();
                 bool isPositionParsed = Enum.TryParse<Position>(enteredPosition,
                                                                 true,
                                                                 out Position position);
@@ -44,7 +44,7 @@
                 }
 
                 Console.WriteLine($"Enter year of employment");
-                string enteredYear = Console.ReadLine();
+                string? enteredYear = Console.ReadLine();
                 if (!int.TryParse(enteredYear, out int year))
                 {
                     throw new WrongYearFormatException("Invalid format of year!");
