@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="ExceptionsApp/ExceptionsApp.csproj" />
+  <Project Path="ShopApp/ShopApp.csproj" Id="e223a3d0-967a-485a-822b-524addb866be" />
   <Project Path="WorkerApp/WorkerApp.csproj" />
 </Solution>
