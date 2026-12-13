@@ -70,7 +70,7 @@
             }
 
             Console.WriteLine("Введіть стаж, більше якого треба відобразити працівників:");
-            int minExperience = int.Parse(Console.ReadLine());
+            int minExperience = int.Parse(Console.ReadLine() ?? "0");
 
             Console.WriteLine("Працівники з стажем більше ніж {0}:", minExperience);
             foreach (Worker worker in workers)
