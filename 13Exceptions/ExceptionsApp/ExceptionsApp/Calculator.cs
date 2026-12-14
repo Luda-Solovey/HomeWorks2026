@@ -11,7 +11,8 @@
                     Data = { 
                              { "Dividend", dividend },
                              { "Divisor", divisor } , 
-                             { "Klass", "Calculator" } 
+                             { "Klass", "Calculator" } ,
+                             { "DateTimeOfException", DateTime.Now }    
                            }
                 };
             }
