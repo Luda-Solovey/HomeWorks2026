@@ -24,7 +24,7 @@
         {
             get
             {
-                if (NumberValue > 0)
+                if (NumberValue >= 0)
                 {
                     return true;
                 }
