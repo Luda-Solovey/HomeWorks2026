@@ -1,47 +1,11 @@
 ﻿namespace NumberAppHW
 {
-    public struct Number
+    public struct Number(decimal number)
     {
-        public decimal NumberValue { get; set; }
-        public string Description
-        {
-            get
-            {
-                if (NumberValue < 0)
-                {
-                    return field = "Minus" + field;
-                }
-                else
-                {
-                    return field;
-                }
-            }
-
-            set;
-        }
-
-        public bool IsPositive
-        {
-            get
-            {
-                if (NumberValue >= 0)
-                {
-                    return true;
-                }
-                return false;
-            }
-        }
-
-        public Number(decimal number, string description)
-        {
-            NumberValue = number;
-            Description = description;
-        }
-
-        public override string ToString()
-        {
-            return $"Number {NumberValue}, {Description}";
-        }
+        public decimal NumberValue { get; set; } = number;
+        public string Description => $"Number {(!IsPositive ? "minus" : string.Empty)} {field}";
+        public readonly bool IsPositive => (NumberValue >= 0);
+        public override string ToString() => $"Number {NumberValue}, {Description}";
 
         public override readonly bool Equals(object? obj)
         {
@@ -49,32 +13,16 @@
             {
                 return NumberValue == other.NumberValue;
             }
+
             return false;
         }
 
-        public override int GetHashCode()
-        {
-            return NumberValue.GetHashCode();
-        }
+        public override int GetHashCode() => NumberValue.GetHashCode();
 
-        public static Number operator + (Number left, Number right)
-        {
-            var newNumber = new Number()
-            {
-                NumberValue = left.NumberValue + right.NumberValue
+        public static Number operator + (Number left, Number right) =>
+                  new Number(left.NumberValue + right.NumberValue);
 
-            };
-            return newNumber;
-        }
-
-        public static Number operator - (Number left, Number right)
-        {
-            var newNumber = new Number()
-            {
-                NumberValue = left.NumberValue - right.NumberValue
-            };
-            return newNumber;
-        }
+        public static Number operator -(Number left, Number right) => new Number(left.NumberValue - right.NumberValue);
 
         public static Number operator / (Number left, Number right)
         {
@@ -83,19 +31,11 @@
                 throw new DivideByZeroException("Cannot divide by zero!");
             }
 
-            return new Number()
-            {
-                NumberValue = left.NumberValue / right.NumberValue
-            };
+            return new Number(left.NumberValue / right.NumberValue);
         }
 
-        public static Number operator * (Number left, Number right)
-        {
-            return new Number()
-            {
-                NumberValue = left.NumberValue * right.NumberValue
-            };
-        }
+        public static Number operator *(Number left, Number right) => 
+                  new Number(left.NumberValue * right.NumberValue);
 
         public static Number operator ++ (Number number)
         {
@@ -109,42 +49,18 @@
             return number;
         }
 
-        public static bool operator == (Number left, Number right)
-        {
-            if(left.NumberValue == right.NumberValue)
-            {
-                return true;
-            }
-            return false;
-        }
+        public static bool operator == (Number left, Number right) => left.Equals(right);
 
-        public static bool operator != (Number left, Number right)
-        {
-            if (left.NumberValue != right.NumberValue)
-            {
-                return true;
-            }
-            return false;
-        }
+        public static bool operator != (Number left, Number right) => !left.Equals(right);
 
-        public static bool operator <= (Number left, Number right)
-        {
-            if (left.NumberValue <= right.NumberValue)
-            {
-                return true;
-            }
+        public static bool operator > (Number left, Number right) => left.NumberValue > right.NumberValue;
 
-            return false;
-        }
+        public static bool operator < (Number left, Number right) => left.NumberValue < right.NumberValue;
 
-        public static bool operator >= (Number left, Number right)
-        {
-            if (left.NumberValue >= right.NumberValue)
-            {
-                return true;
-            }
+        public static bool operator <=(Number left, Number right) => left.NumberValue <= right.NumberValue;
 
-            return false;
-        }
+        public static bool operator >=(Number left, Number right) => left.NumberValue >= right.NumberValue;
+
+        public static decimal operator % (Number left, Number right) => left.NumberValue % right.NumberValue;
     }
 }

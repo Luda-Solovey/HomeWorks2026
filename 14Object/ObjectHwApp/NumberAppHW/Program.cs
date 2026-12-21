@@ -8,20 +8,20 @@
             ///перевантажити всі оператори +, -, *, /, ++, —, %, == != > < >= <= ++. —
             ///Таокж методи GatHashCode, Equals, ToString
 
-            var number1 = new Number(12, "ordinary number");
-            var number2 = new Number(-78.3m, "decimal number");
+            var number1 = new Number(12);
+            var number2 = new Number(-78.3m);
 
             var number3 = number1 + number2;
-            Console.WriteLine(number3.NumberValue);
+            Console.WriteLine(number3);
 
             var number4 = number1 - number2;
-            Console.WriteLine(number4.NumberValue);
+            Console.WriteLine(number4);
 
             var number5 = number1 * number2;
-            Console.WriteLine(number5.NumberValue);
+            Console.WriteLine(number5);
 
             var number6 = number1 / number2;
-            Console.WriteLine(number6.NumberValue);
+            Console.WriteLine(number6);
 
             var isLessOrEqual = number1 <= number2;
             Console.WriteLine(isLessOrEqual);
@@ -29,7 +29,7 @@
             var isBiggerOrEqual = number1 >= number2;
             Console.WriteLine(isBiggerOrEqual);
 
-            var zero = new Number(0, "Zero");
+            var zero = new Number(0);
             Console.WriteLine(zero.IsPositive);
         }
     }
