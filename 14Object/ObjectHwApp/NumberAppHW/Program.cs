@@ -7,6 +7,8 @@
             ///Домашнє завдання по операторам. Створити структуру Number є значення її як числа і опис як стрінг. ПРодумати конструктор. Також властивість IsPositive - true якщо чсло доддатнє. Якщо відємне в опис стрінгом додається слово мінус 
             ///перевантажити всі оператори +, -, *, /, ++, —, %, == != > < >= <= ++. —
             ///Таокж методи GatHashCode, Equals, ToString
+            ///Додайте можливість ПРИВОДИТИ явно decimal -> Number і не явно Number  -> decimal  ToDo
+
 
             var number1 = new Number(12);
             var number2 = new Number(-78.3m);
@@ -31,6 +33,13 @@
 
             var zero = new Number(0);
             Console.WriteLine(zero.IsPositive);
+
+
+            Number number7 = new Number(789.3m);
+            decimal decimalNumber = number7;  //implicit - неявне перетворення
+
+            decimal number8 = 789.7m;
+            Number numberNumber = (Number)number8; //explicit - явне перетворення
         }
     }
 }
