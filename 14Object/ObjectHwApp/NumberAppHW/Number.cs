@@ -62,5 +62,15 @@
         public static bool operator >=(Number left, Number right) => left.NumberValue >= right.NumberValue;
 
         public static decimal operator % (Number left, Number right) => left.NumberValue % right.NumberValue;
+
+        public static implicit operator decimal(Number number) //implicit - неявне перетворення
+        {
+            return number.NumberValue;
+        }
+        public static explicit operator Number(decimal decimalNumber) //explicit - явне перетворення
+        {
+            return new Number(decimalNumber);
+        }
+
     }
 }
