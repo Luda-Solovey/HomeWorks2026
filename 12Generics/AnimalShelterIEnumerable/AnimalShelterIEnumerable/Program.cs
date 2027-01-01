@@ -1,4 +1,6 @@
-﻿namespace AnimalShelterIEnumerable
+﻿using IEnumerableMyList;
+
+namespace AnimalShelterIEnumerable
 {
     internal class Program
     {
