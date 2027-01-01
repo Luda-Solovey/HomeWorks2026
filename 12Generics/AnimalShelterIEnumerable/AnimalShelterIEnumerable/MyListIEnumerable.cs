@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace AnimalShelterIEnumerable
+namespace IEnumerableMyList
 {
     public class MyList<T> : IEnumerable<T>, ICollection<T>, IList<T>   
     {

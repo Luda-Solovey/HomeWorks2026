@@ -1,10 +1,14 @@
 ﻿namespace ProductApp
 {
-    public class CartItem
+    public class CartItem(int number, Product product, decimal amount)
     {
-        public int Id { get; set; }
-        public int NumberInCart { get; set; }
+        public Product Product { get; set; } = product;
 
-        public decimal Amount { get; set; }
+        public decimal Amount { get; set; } = amount;
+
+        public int NumberInCart { get; set; } = number;
+
+        public decimal TotalSum => Product.Price * Amount;
+
     }
 }
